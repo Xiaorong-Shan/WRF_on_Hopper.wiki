@@ -548,6 +548,10 @@ _(If you do not need WRF-Chem, just skip this step)_
 
 ```
 ./configure
+```
+Choose 17 INTEL (serial) 
+
+```
 ./compile >&compile.log
 ```
 
