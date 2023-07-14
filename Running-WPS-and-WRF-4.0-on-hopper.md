@@ -35,7 +35,12 @@ module load intel
 module load impi
 module load ncview
 ```
-Then type **ncview** with script path and name to run it,
+
+Then type **ncview** with script path and name to run it.
+
+```
+ncview /projects/HAQ_LAB/xshan2/WRF/WRF-4.4/WPS/namelist.wps
+```
 
 ## Run Geogrid
 First, link in the geogrid executable and GEOGRID table.
