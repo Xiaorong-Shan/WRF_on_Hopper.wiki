@@ -54,35 +54,33 @@ If you run it successfully you will see "Successful completion of geogrid."
 
 # Ungrib
 
+The purpose of UNGRIB is to unpack GRIB (GRIB1 and GRIB2) meteorological data and pack it into an [intermediate file format](https://www2.mmm.ucar.edu/wrf/OnLineTutorial/IM_files/index.php).
 
-4. Run the link_grib for each season. This will create many links in each seasonal directory (e.g., GRIBFILE.AAA). In addition, create a directory called `GRIBOUT` that will house the ungribbed files.
+First, download data and place in a unique directory (it is not essential to place the data in a unique directory, but is recommended to maintain organization).
+
+Here we use ERA5 dataset to simulate the meteorology for 1940. The data downloading tutorial is here: https://mp.weixin.qq.com/s?__biz=MzU1OTgwNTU2Mg==&mid=2247484170&idx=1&sn=91321223d83fb1388532b03c49a4467e&chksm=fc10e61fcb676f09b33afa54e9f9a01d394f27c10ed59ac717127955286654ff1aaca915a130&mpshare=1&scene=23&srcid=0404FGZL0htvFEYlFGx0jvpP&sharer_sharetime=1680570412861&sharer_shareid=a694f8940316f7ba93b42fa65318b8e1#rd
+
+Then link (with the UNIX command ln) the correct Vtable 
+
 ```
-cd run_wint
-../link_grib.csh merge/merged
-mkdir GRIBOUT
-cd ../run_spir
-../link_grib.csh merge/merged
-mkdir GRIBOUT
-cd ../run_summ
-../link_grib.csh merge/merged
-mkdir GRIBOUT
-cd ../run_fall
-../link_grib.csh merge/merged
-mkdir GRIBOUT
-cd ..
+ln -sf ungrib/Variable_Tables/Vtable.ECMWF Vtable
 ```
-5. Run ungrib in each seasonal directory. For example:
+
+Link (with supplied script [link_grib.csh](https://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/UNGRIB/data_link.php)) the input GRIB data
+
 ```
-cd run_wint
-./ungrib.exe  >&  ungrib_data.log
+./link_grib.csh -sf /scratch/xshan2/WRF/data/ERA5/adaptor*
 ```
-Check that `ungrib_data.log` says "SUCCESSFUL COMPLETION OF UNGRIB" near the bottom of the file. 
-6. Clean up each directory:
+
+Edit the &share and &ungrib sections of the namelist.wps file. You only need to pay attention to the following parameters:
+start_date ; end_date ; interval_seconds ; prefix
+Note: Normally one will leave the "prefix" set to "FILE", except in cases where this may overwrite data.
+
+Run ungrib.exe (output will be intemediate files in the format of FILE:YYYY-MM-DD_hh - one file for each time)
 ```
-cd run_wint
-rm GRIBFILE*
-cd ..
+./ungrib.exe
 ```
+
 # Metgrid
 ## Setup
 In each seasonal directory, perform the following:
