@@ -69,7 +69,7 @@ ln -sf ungrib/Variable_Tables/Vtable.ECMWF Vtable
 Link (with supplied script [link_grib.csh](https://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/UNGRIB/data_link.php)) the input GRIB data
 
 ```
-./link_grib.csh -sf /scratch/xshan2/WRF/data/ERA5/adaptor*
+./link_grib.csh -sf /scratch/xshan2/WRF/data/ERA5/era*
 ```
 
 Edit the &share and &ungrib sections of the namelist.wps file. You only need to pay attention to the following parameters:
@@ -80,6 +80,7 @@ Run ungrib.exe (output will be intemediate files in the format of FILE:YYYY-MM-D
 ```
 ./ungrib.exe
 ```
+You can find a Chinese version tutorial [here](https://xg1990.com/blog/archives/206)
 
 # Metgrid
 ## Setup
