@@ -1,3 +1,5 @@
+WRF official online tutorial website: https://www2.mmm.ucar.edu/wrf/OnLineTutorial/
+
 # Setup
 
 ## Start an interactive job on hopper
