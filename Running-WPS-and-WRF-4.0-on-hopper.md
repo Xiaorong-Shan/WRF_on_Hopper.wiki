@@ -50,39 +50,11 @@ Next, run geogrid (output is in the format of 'geo_em.dxx.nc' - one file for eac
 ```
 ./geogrid.exe
 ```
+If you run it successfully you will see "Successful completion of geogrid."
 
 # Ungrib
-In the download process, you will create a WRF run directory that houses the untarred `merged_...` files in 4 seasonal directories (run_wint, run_spri, run_summ, and run_wint). You'll need to run ungrib in each directory.
-1. Navigate to your WRF run directory that houses the 4 seasonal directories
-2. Link in the group ungrib.exe executable and Vtable into each seasonal directory and link link_grib.sh to the upper level:
-```
-ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/link_grib.csh link_grib.csh
-cd run_wint
-ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
-ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
-cd ../run_spir
-ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
-ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
-cd ../run_summ
-ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
-ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
-cd ../run_fall
-ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib.exe ungrib.exe
-ln -sf /projects/HAQ_LAB/lhennem/Build_WRF/WPS/ungrib/Variable_Tables/Vtable.NARR Vtable
-cd ..
-```
-3. Create a separate version of `namelist.wps` for each season, edit with the correct dates, and link to each directory. For example:
-```
-cp namelist.wps namelist.wps_wint
-vi namelist.wps_wint
-cd run_wint
-ln -sf ../namelist.wps_wint namelist.wps
-```
-    The appropriate dates for each season are:
-    - wint = Jan (1/1-31), Feb (2/1-28 or 2/1-29), Mar (3/1-31)
-    - spri = Apr (4/1-30),  May(5/1-31), Jun (6/1-30)
-    - summ = Jul (7/1-31), Aug (8/1-31cd ), Sep (9/1-30)
-    - fall = Oct (10/1-31), Nov (11/1-30), Dec (12/1-31)
+
+
 4. Run the link_grib for each season. This will create many links in each seasonal directory (e.g., GRIBFILE.AAA). In addition, create a directory called `GRIBOUT` that will house the ungribbed files.
 ```
 cd run_wint
