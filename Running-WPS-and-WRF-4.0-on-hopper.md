@@ -69,7 +69,7 @@ ln -sf ungrib/Variable_Tables/Vtable.ECMWF Vtable
 Link (with supplied script [link_grib.csh](https://www2.mmm.ucar.edu/wrf/OnLineTutorial/Basics/UNGRIB/data_link.php)) the input GRIB data
 
 ```
-./link_grib.csh -sf /scratch/xshan2/WRF/data/ERA5/era*
+./link_grib.csh /scratch/xshan2/WRF/data/ERA5/ada*
 ```
 
 Edit the &share and &ungrib sections of the namelist.wps file. You only need to pay attention to the following parameters:
