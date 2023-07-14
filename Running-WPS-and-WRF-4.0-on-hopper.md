@@ -43,13 +43,9 @@ ncview /projects/HAQ_LAB/xshan2/WRF/WRF-4.4/WPS/namelist.wps
 ```
 
 ## Run Geogrid
-First, link in the geogrid executable and GEOGRID table.
-```
-ln -s /projects/HAQ_LAB/lhennem/Build_WRF/WPS/geogrid.exe geogrid.exe
-mkdir geogrid
-cp /projects/HAQ_LAB/lhennem/Build_WRF/WPS/geogrid/GEOGRID.TBL geogrid
-```
-Next, run Geogrid.
+First, edit the &share and &geogrid sections of the namelist.wps file for your particular domain set-up.
+
+Next, run geogrid (output is in the format of 'geo_em.dxx.nc' - one file for each domain).
 ```
 ./geogrid.exe
 ```
