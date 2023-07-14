@@ -58,7 +58,7 @@ The purpose of UNGRIB is to unpack GRIB (GRIB1 and GRIB2) meteorological data an
 
 First, download data and place in a unique directory (it is not essential to place the data in a unique directory, but is recommended to maintain organization).
 
-Here we use ERA5 dataset to simulate the meteorology for 1940. The data downloading tutorial is here: https://mp.weixin.qq.com/s?__biz=MzU1OTgwNTU2Mg==&mid=2247484170&idx=1&sn=91321223d83fb1388532b03c49a4467e&chksm=fc10e61fcb676f09b33afa54e9f9a01d394f27c10ed59ac717127955286654ff1aaca915a130&mpshare=1&scene=23&srcid=0404FGZL0htvFEYlFGx0jvpP&sharer_sharetime=1680570412861&sharer_shareid=a694f8940316f7ba93b42fa65318b8e1#rd
+Here we use ERA5 dataset to simulate the meteorology for 1940. The [data downloading tutorial is here](https://mp.weixin.qq.com/s?__biz=MzU1OTgwNTU2Mg==&mid=2247484170&idx=1&sn=91321223d83fb1388532b03c49a4467e&chksm=fc10e61fcb676f09b33afa54e9f9a01d394f27c10ed59ac717127955286654ff1aaca915a130&mpshare=1&scene=23&srcid=0404FGZL0htvFEYlFGx0jvpP&sharer_sharetime=1680570412861&sharer_shareid=a694f8940316f7ba93b42fa65318b8e1#rd)
 
 Then link (with the UNIX command ln) the correct Vtable 
 
