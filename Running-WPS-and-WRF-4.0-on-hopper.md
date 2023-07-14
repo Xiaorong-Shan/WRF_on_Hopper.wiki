@@ -12,23 +12,29 @@ https://github.com/HAQ-Lab/WRF_on_ARGO/wiki/Download-and-organize-NARR-data
 ## Edit namelist.wps
 To add: information on group grid domains
 ```
-start_date = '2007-01-01_00:00:00', '2007-01-01_00:00:00', '2007-01-01_00:00:00',
-end_date   = '2007-12-31_21:00:00', '2007-12-31_21:00:00', '2007-12-31_21:00:00',
+start_date = '1940-01-01_00:00:00',
+end_date   = '1940-02-28_21:00:00',
 interval_seconds = 10800,
 ...
- geog_data_path = '/projects/HAQ_LAB/data/WRF_inputs/WPS_GEOG',
- opt_output_from_geogrid_path = ‘/projects/HAQ_LAB/lhennem/runWRF/2017’,
-...
- prefix = 'GRIBOUT/NARR',
-...
- fg_name = 'GRIBOUT/NARR'
+geog_data_path = '/projects/HAQ_LAB/xshan2/WRF/data/all_data/WPS_GEOG/'
 ```
 # Geogrid
-## View grid domain
-This doesn't work for me.
+## Use ncview to visualize domain 
+
+Go to web:https://ondemand.orc.gmu.edu/pun/sys/dashboard/batch_connect/sessions
+
+Click on **"Desktop"**, choose **"Intel"** as node type and then launch the session.
+
+Go into the session and open the terminal. Then type
+
+
 ```
-ncl util/plotgrids.ncl
+module load intel
+module load impi
+module load ncview
 ```
+Then type **ncview** with script path and name to run it,
+
 ## Run Geogrid
 First, link in the geogrid executable and GEOGRID table.
 ```
@@ -127,16 +133,3 @@ mv met_em.d02*.nc met_d02
 
 ### Use ncview on hopper
 
-Go to web:https://ondemand.orc.gmu.edu/pun/sys/dashboard/batch_connect/sessions
-
-Click on **"Desktop"**, choose **"Intel"** as node type and then launch the session.
-
-Go into the session and open the terminal. Then type
-
-
-```
-module load intel
-module load impi
-module load ncview
-```
-Then type **ncview** with script path and name to run it,
