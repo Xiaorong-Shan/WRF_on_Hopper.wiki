@@ -6,7 +6,7 @@ srun -p normal --mem 30g -t 0-04:00 -c 1 -N 1 --pty /bin/bash
 ```
 
 ## Download the input meteorological data.
-[[Download the meteorological data with process on line.](https://github.com/HAQ-Lab/data/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)](https://github.com/HAQ-Lab/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)
+https://github.com/HAQ-Lab/WRF_on_ARGO/wiki/Download-and-organize-NARR-data 
 
 
 ## Edit namelist.wps
