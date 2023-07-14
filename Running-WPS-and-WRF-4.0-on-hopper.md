@@ -14,9 +14,10 @@ https://github.com/HAQ-Lab/WRF_on_ARGO/wiki/Download-and-organize-NARR-data
 ## Edit namelist.wps
 To add: information on group grid domains
 ```
-start_date = '1940-01-01_00:00:00',
-end_date   = '1940-02-28_21:00:00',
-interval_seconds = 10800,
+start_date = '1940-01-01_00:00:00','1940-01-01_00:00:00',
+end_date   = '1940-02-28_18:00:00','1940-02-28_18:00:00',
+interval_seconds = 21600
+io_form_geogrid = 2,
 ...
 geog_data_path = '/projects/HAQ_LAB/xshan2/WRF/data/all_data/WPS_GEOG/'
 ```
