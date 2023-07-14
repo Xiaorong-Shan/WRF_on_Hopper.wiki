@@ -1,29 +1,13 @@
 # Setup
-## Start an interactive job
+
+## Start an interactive job on hopper
 ```
-srun --mem 15g -t 0-02:00 -c 1 -N 1 --pty /bin/bash
+srun -p normal --mem 30g -t 0-04:00 -c 1 -N 1 --pty /bin/bash
 ```
 
-## Set environmental variables
-You can run the following commands before each run: 
-```
-csh
-setenv DIR ~/lhennem/Build_WRF/LIBRARIES/
-setenv NETCDF $DIR/netcdf
-```
-...or add the following to your `~/.bash_profile`:
-```
-DIR=~/lhennem/Build_WRF/LIBRARIES
-NETCDF=$DIR/netcdf
-```
 ## Download the input meteorological data.
-[Download the meteorological data.](https://github.com/HAQ-Lab/data/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)
+[Download the meteorological data with process on line.](https://github.com/HAQ-Lab/data/WRF_on_ARGO/wiki/Download-and-organize-NARR-data)
 
-In the download process, you will create a WRF run directory that houses the untarred `merged_...` files in 4 seasonal directories (run_wint, run_spri, run_summ, and run_wint). Copy the namelist.wps file into the top level directory.
-
-```
-cp /projects/HAQ_LAB/lhennem/Build_WRF/WPS/namelist.wps .
-```
 
 ## Edit namelist.wps
 To add: information on group grid domains
